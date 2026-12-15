@@ -24,8 +24,8 @@ This covers the `voice` section (style, gender, language) and the reply language
 | | `medium` | Mixes standard and colloquial phrasing by how relaxed the lead sounds |
 | | `high` | Slang freely, like a friend texting; mirrors a casual lead strongly |
 | `commaUsage` | `never` | Every comma is removed from replies |
-| | `little` | At most one comma per sentence; the rest are removed |
-| | `regularly` | Commas where natural pauses are |
+| | `little` | At most one comma per sentence |
+| | `regularly` | Commas at natural pauses |
 | `allowExclamationMarks` | false | Every "!" is removed from replies, with nothing in its place |
 | | true | "!" allowed |
 
@@ -52,7 +52,9 @@ With `sometimes` and `a-lot` a reply holds at most one emoji (unless the account
 
 To add one emoji, send the whole list: the current entries plus the new one (with an empty list, the standard seven plus the new one).
 
-`voiceEmojiHabit` (read only, set by an Instagram import): the owner's own counted emoji numbers. It holds three values: the level they were counted for, his rate (the percent of his messages that carry an emoji), and a count per reply. While the account's `voiceEmoji` equals that level, the bot's code uses his two numbers instead of the two limits in the table: a reply may carry an emoji while the bot's recent replies to that lead do not already carry more than his share (the first reply of a conversation is always free), and one reply may carry up to his per-reply count. It does not change what the bot is told to do: the bot is still told to use emoji as the level says, so it does not start using more emoji by itself; the code only removes an emoji when his share is already used. Changing `voiceEmoji` to another level puts the table's limits back (the stored value stays, and applies again if the level is set back). You cannot change `voiceEmojiHabit`; say so if asked, and offer the level or the list instead.
+`voiceEmojiHabit` (read only, set by an Instagram import): the owner's counted emoji numbers. It holds the level they were counted for, his rate (the share of his messages with an emoji) and a count per reply. While `voiceEmoji` equals that level, the code uses his two numbers, not the table's limits: a reply may carry an emoji while the bot's recent replies to that lead do not already exceed his share (a conversation's first reply is free), and one reply may carry up to his per-reply count. The bot is still told to use emoji as the level says; the code only removes an emoji when his share is used up. Another `voiceEmoji` level puts the table's limits back (the stored value stays and applies again if the level is set back). You cannot change `voiceEmojiHabit`; say so if asked and offer the level or the list instead.
+
+`voiceCommaHabit` `{"ratePct": N}`: about N% of replies have a comma. For more or fewer commas change N, not `commaUsage`; above 56 also set `regularly`. Not settable on `never`: set `little` first. `null` empties it; a daily job refills it.
 
 ## Text fields (section `voice`)
 

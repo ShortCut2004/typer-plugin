@@ -51,7 +51,7 @@ For each message, the bot stops at the first item that applies. The lead's messa
 4. The bot is off (`aiEnabled`); then, for a Messenger lead, the Messenger-only switch (`messengerAiEnabled`), and for a WhatsApp lead the WhatsApp-only switch (`whatsappAiEnabled`). `bot_off`.
 5. A story mention or story reply whose switch is off (`allowReplyStoryMentions`, `allowReplyStoryReplies`), unless the message carries an enabled campaign keyword and the lead has never had a campaign reply. `reply_rules`.
 6. The whole message is on the CTA block list (`ctaBlockList`): only this message is skipped. `other`.
-7. The lead is on the muted list or was muted from the chat. `muted`.
+7. The lead is on the muted list or was muted from the chat. `muted`. The account's CRM can add an @handle or `+` number to that list through Typer's partner API (`mute:write`), even before the person writes.
 8. The account follows the lead and has not allowed them (`silenceFollowedLeadsEnabled`). `followed_not_allowed`.
 9. The lead is flagged for the owner. `needs_owner`.
 10. The lead is paused or muted. `paused`, `muted_after_owner_reply`, `muted`. Right after it, a crisis or offensive message hands the lead to the owner, ahead of every item below. `needs_owner`. Such a message is also handed over outside reply hours (item 2) and in a story reply or mention the account does not answer (item 5), whatever the lead's state, and from a lead an IF-THEN rule muted for good.

@@ -103,7 +103,7 @@ Stage tags (section `stage_tags`, field `stageTags`, up to 50) put the owner's o
 ## Only in Typer
 
 - Connecting a channel that has no link ready, and reconnecting an Instagram or Facebook channel after a disconnect.
-- Testing a webhook, sending a test alert, seeing the CRM webhook's signing secret, and the consent offer as a lead will get it.
+- Seeing the CRM webhook's signing secret, and the consent offer as a lead will get it. Tests: `test_connection`.
 - Headers on the CRM webhook (a CRM's key or secret).
 
 ## Mistakes to avoid
