@@ -1,0 +1,15 @@
+{
+  "name": "typer-ai",
+  "description": "Typer AI's plugin: your Typer DM bot in your assistant, with Typer's guides.",
+  "owner": {
+    "name": "Typer AI",
+    "url": "https://dmtyper.ai"
+  },
+  "plugins": [
+    {
+      "name": "typer-ai",
+      "source": "./",
+      "description": "Run your Typer AI DM bot from your assistant, with Typer's guides."
+    }
+  ]
+}

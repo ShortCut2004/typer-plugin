@@ -1,0 +1,38 @@
+{
+  "name": "typer-ai",
+  "version": "1.0.0",
+  "description": "Run your Typer AI DM bot (Instagram, Messenger, WhatsApp) from your assistant: read leads and conversations, change what the bot says and does, every change shown before it applies and undoable, and test the bot as a lead. Includes Typer's guides.",
+  "author": {
+    "name": "Typer AI",
+    "url": "https://dmtyper.ai"
+  },
+  "homepage": "https://dmtyper.ai",
+  "repository": "https://github.com/ShortCut2004/typer-plugin",
+  "license": "MIT",
+  "keywords": [
+    "typer-ai",
+    "dmtyper"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json",
+  "interface": {
+    "displayName": "Typer AI",
+    "shortDescription": "Run your Instagram and WhatsApp DM bot",
+    "longDescription": "Typer AI answers your leads on Instagram, Messenger and WhatsApp. Connect your Typer account to read leads, conversations and numbers, change the bot's flow, FAQ, follow-ups, automations and settings in plain words (each change is shown first, waits for your yes where it matters, and can be undone), and test what a lead would get.",
+    "developerName": "Typer AI",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://dmtyper.ai",
+    "privacyPolicyURL": "https://dmtyper.ai/privacy",
+    "termsOfServiceURL": "https://dmtyper.ai/terms",
+    "logo": "./assets/logo.png",
+    "brandColor": "#000000",
+    "defaultPrompt": [
+      "How is my Typer bot doing this week, and what should I fix first?"
+    ]
+  }
+}
