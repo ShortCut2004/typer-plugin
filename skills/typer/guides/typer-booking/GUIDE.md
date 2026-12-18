@@ -19,7 +19,7 @@ Propose a change only for what the owner asked in their own words in this chat, 
 | `name` | Required on add, up to 100 characters. |
 | `description` | Who the process fits. |
 | `ctaType` | What the bot does at the close; table below. A new process starts as `send_link`. |
-| `bookingInstructions` | The booking link. Set only on a `send_link` process. |
+| `bookingInstructions` | `send_link`: the booking link. Other types: the booking instructions («הוראות תיאום» in Typer). Saving removes links on `phone` / `custom` and non-WhatsApp links on `whatsapp`; a text it empties is refused. |
 | `propose` | Proposing a call. |
 | `sendLink` | The message that carries the link; on a closing question, the question itself. |
 | `explain` | How the booking works. |
@@ -42,12 +42,12 @@ The close runs: the bot proposes a call (`propose`), waits for a yes, sends the 
 | `ctaType` | The bot | Counts as done when |
 |---|---|---|
 | `send_link` | Sends leads in this process the booking link. With no link of its own it sends the account's or another process's link. | The link was sent. |
-| `phone` | Stops sending a link and asks for the lead's phone number. Switching to it clears the process's link. | The lead shared a phone. The owner gets a WhatsApp alert the first time. |
+| `phone` | Stops sending a link and asks for the lead's phone number. | The lead shared a phone. The owner gets a WhatsApp alert the first time. |
 | `whatsapp` | Moves leads in this process to WhatsApp. | Never: it never moves a lead on to `nextProcess`. |
 | `custom` | The closing question: asks the `sendLink` text instead of sending a link or asking for a phone. Switching to it needs the question in the same change. | The lead's answer was saved; the owner is alerted. |
 
 - `ctaHandoff` (unset = on): after the lead answers the closing question the bot steps back so the owner sets the time. Off: the bot keeps replying on its own (waits for a confirm).
-- Leaving `send_link` clears the process's link; a link on a `phone`, `whatsapp` or `custom` process is refused, also in the same change.
+- A `ctaType` switch keeps `bookingInstructions` minus what the new type forbids. With several offers live, the bot reads a non-link process's instructions only where that process is kept for one channel.
 - Switching the main process's `ctaType` switches the account's too; the card says when the account's main link is cleared with it, which undo does not bring back.
 
 ## Chains and the transition alert

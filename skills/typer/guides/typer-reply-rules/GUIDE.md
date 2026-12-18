@@ -80,6 +80,7 @@ In Typer: «הודעה לפונה כשהשיחה מועברת אליכם» on th
 - The bot skips a message whose whole text equals an entry (`text`), ignoring case, extra spaces and look-alike quote marks. When several messages arrive together, every one must be an entry.
 - Only that message is skipped: the lead is not muted, and their next message is answered as usual. Meant for button labels that an automation (ManyChat, an ad) already answers. The lead's status then reads `other`.
 - A listed text that is also an activation keyword still activates the lead.
+- Add only the exact texts the owner gives, as their automation sends them (a button sends its label, emoji included); never guess spellings, variants or related words. Each entry skips that message for every lead who sends exactly it, so a word leads also write for other reasons («מחיר», «הרשמה») loses their real questions.
 
 ## Mistakes to avoid
 

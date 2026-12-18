@@ -67,7 +67,7 @@ Setup rules, refused otherwise:
 
 ## Channels
 
-Each automation lives on one `channel` (name it; `add` takes `channel`, default `instagram`). `instagram` has everything; `messenger`: keyword and comment, no `opening_dm` or `follow` (links and comments wait for Typer's preview); `whatsapp`: keyword, one link; `tiktok`: comment, public replies only (leave `main` out). A refusal names what the channel lacks and saves nothing. Broadcasts are Instagram only.
+Each automation lives on one `channel` (name it; `add` takes `channel`, default `instagram`). `instagram` has everything; `messenger`: keyword and comment, links included, no `opening_dm` or `follow`; `whatsapp`: keyword, one link; `tiktok`: comment, public replies only (leave `main` out). A refusal names what the channel lacks and saves nothing. Broadcasts are Instagram only.
 
 ## Create, change, switch, trash
 
@@ -123,7 +123,7 @@ Field `automationBroadcast` (send) and `automationBroadcastCancel` (stop). Every
 
 ## The full builder
 
-The rest of the Automations page (canvas steps and connections, segments, tags, fields, folders, sequences, rules, entry bindings, broadcasts, contacts, runs, credentials, erasing a person's data) is `manage_automations`. Refs go back as given (`id~ref`). An update sends `baseRevision` and only the fields that change; a draft's graph goes whole: `PUT /automations/<ref>/draft` (`baseRevision` = `draftRevision`), then `validate`.
+The rest of the Automations page (canvas steps and connections, segments, tags, fields, folders, sequences, rules, entry bindings (a canvas automation's triggers: a DM word, a story reply or mention, a link or a referral), broadcasts, contacts, runs, credentials, erasing a person's data) is read with `get_automations` and changed with `manage_automations`. Refs go back as given (`id~ref`). An update sends `baseRevision` and only the fields that change; a draft's graph goes whole: `PUT /automations/<ref>/draft` (`baseRevision` = `draftRevision`), then `validate`.
 
 ## Mistakes to avoid
 

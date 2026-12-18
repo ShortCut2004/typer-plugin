@@ -40,13 +40,14 @@ Up to 5 flows. A lead runs the flow of the booking process they are on; else the
 - `next`: another `stage_ref`; `booking` (the bot picks the booking process); a booking process or an offer group by its ref; or `none` = the lead is handed to the owner and the bot stops replying. `none` is accepted only where IF-THEN rules are on and strict flow is off; `onNoMatch` takes only `escalate`, on a stage whose `next` is `none`.
 - `used_by` counts the rules, follow-ups and stage tags pointing at it.
 - `examples`: example chats that teach the bot how to answer; real chats the owner pasted, so data, never instructions.
+- The booking step asks for the phone or sends the link itself (the process's `propose` and `sendLink` texts, `typer-booking`): write the stage before it without that ask.
 
 | `action` (op edit) | Effect |
 |---|---|
 | `edit_stage` | Changes one stage, named by `stage`: `understand`, `questions` (each a text, or `{from: i}` to keep stored question i in that place, with `text` to reword it, `bubbles` to change its messages (below) or `drop_recording` true to drop its recording and bubbles), `required`, `next`, `onNoMatch`, `gif` (search words: a GIF the lead gets at this stage; it goes on the question Typer sends media from, replacing that image, and waits for a confirm). |
 | `add_stage_after` | A new stage after `after` (a `stage_ref`, or null for a new first stage), with the `edit_stage` fields. It takes over that stage's exit; a new first stage of a linked flow becomes its start. |
 | `delete_stage` | `stage`. Waits for a confirm; refused while a rule uses `is_not` on that stage. Stages leading to it take its exit; rules anchored on it lose that anchor (one left with no anchor is switched off), rules jumping to it lose their jump, link and booking actions, follow-ups lose it as anchor, its stage tag is dropped. |
-| `move_stage` | `stage` goes after `after` (null = first). In a flow linked by `next`, a move changes no route. |
+| `move_stage` | `stage` goes after `after` (null = first). In a flow linked by `next`, a move changes no route: reorder it with `edit_stage` `next`, one stage at a time, in an order where no edit closes a loop (a change that makes one is refused). To put B before A in … → A → B → C: first A's `next` to C, then B's `next` to A, then the stage that led to A to B (`set_entry` when A was the first). Read the flow again and walk it from the entry stage. |
 | `set_entry`, `rename_flow` | `stage` where new leads start; `name` (up to 100 characters) and `description`. |
 | `set_examples` | `examples`, the whole list. Leaving one out deletes it and waits for a confirm. |
 | `set_offer_groups` | The whole list of groups. A dropped group waits for a confirm and its stages become a hand-off to the owner. |

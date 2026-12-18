@@ -60,7 +60,7 @@ The read shows `escalationRulesList` (each rule's `ref`, `category`, `trigger`, 
 
 ## Leads under 18 (section `safety`)
 
-A lead who states an age of 14 or under is handed over and the bot sends them nothing; a lead the bot is not answering yet (waiting for an activation keyword, past the conversation limit) is flagged only when the bot would first answer them. No setting changes this, and handing such a lead back does not make the bot answer them.
+A lead who states an age of 14 or under is handed over and the bot sends them nothing (on a parents' account Typer set, their child's age is not theirs); a lead the bot is not answering yet (waiting for an activation keyword, past the conversation limit) is flagged only when the bot would first answer them. No setting changes this, and handing such a lead back does not make the bot answer them.
 
 | `minorEscalationMode` | In Typer | A 15-17-year-old |
 |---|---|---|
