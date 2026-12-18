@@ -1,6 +1,6 @@
 {
   "name": "typer-ai",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Run your Typer AI DM bot (Instagram, Messenger, WhatsApp) from your assistant: read leads and conversations, change what the bot says and does, every change shown before it applies and undoable, and test the bot as a lead. Includes Typer's guides.",
   "author": {
     "name": "Typer AI",

@@ -119,4 +119,4 @@ In this download every other Typer guide is a file next to this one. Read the on
 
 ## This copy
 
-Typer guides version `396e4c2bbc2b`. Use these files only when the Typer server's instructions or its get_guide description name the same version; otherwise read the guides with get_guide. If your assistant also lists skills from the Typer server (names like typer:typer-goals), use those instead: they are always current. To update this copy: references/install.md.
+Typer guides version `ab15ca0d3154`. Use these files only when the Typer server's instructions or its get_guide description name the same version; otherwise read the guides with get_guide. If your assistant also lists skills from the Typer server (names like typer:typer-goals), use those instead: they are always current. To update this copy: references/install.md.
